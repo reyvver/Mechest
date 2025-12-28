@@ -1,0 +1,87 @@
+using System;
+using System.Collections.Generic;
+using FSM.Runtime.Data;
+
+namespace FSM.Runtime.Core
+{
+    public class FSMBehaviour
+    {
+        private readonly Dictionary<FSMStateBase, List<FSMStateBase>> _statesTree;
+        private FSMStateBase _currentState;
+
+        private FSMBehaviour(FSMStateBase entryPointState, 
+            Dictionary<FSMStateBase, List<FSMStateBase>> allStatesTree)
+        {
+            _currentState = entryPointState;
+            _currentState.OnEnter(null);
+            _statesTree = allStatesTree;
+        }
+
+        public void Update()
+        {
+            _currentState.OnUpdate();
+            if (!_currentState.CanExit()) return;
+            TryEnterNextState();
+        }
+
+        void TryEnterNextState()
+        {
+            foreach (var nextState in _statesTree[_currentState])
+            {
+                if (nextState.CanEnter())
+                {
+                    _currentState.OnExit(nextState);
+                    nextState.OnEnter(_currentState);
+                    _currentState = nextState;
+                    break;
+                }
+            }
+        }
+
+        public void Stop()
+        {
+            _currentState?.OnExit(null);
+            _currentState = null;
+
+            foreach (var state in _statesTree.Keys)
+                state.Dispose();
+            
+            _statesTree.Clear();
+        }
+
+        ~FSMBehaviour()
+        {
+            Stop();
+        }
+
+        [ThreadStatic] private static Dictionary<int, FSMStateBase> _cache;
+        
+        public static FSMBehaviour Create(FSMDataObject dataObject, IFSMStatesResolver statesResolver)
+        {
+            _cache ??= new Dictionary<int, FSMStateBase>();
+            _cache.Clear();
+            
+            FSMStateBase entryPointState = null;
+            Dictionary<FSMStateBase, List<FSMStateBase>> allStatesTree = new();
+
+            foreach (var linkedStateData in dataObject.Nodes)
+            {
+                var fsmState = statesResolver.ResolveState(linkedStateData.Data);
+                allStatesTree.Add(fsmState, new List<FSMStateBase>());
+                _cache.Add(linkedStateData.NodeData.Id, fsmState);
+                if (linkedStateData.IsEntry)
+                    entryPointState = fsmState;
+            }
+
+            foreach (var linkedStateData in dataObject.Nodes)
+            {
+                var state = _cache[linkedStateData.NodeData.Id];
+                
+                foreach (var nodeId in linkedStateData.NodeData.Connections)
+                    allStatesTree[state].Add(_cache[nodeId]);
+            }
+            
+            return new FSMBehaviour(entryPointState, allStatesTree);
+        }
+    }
+}
