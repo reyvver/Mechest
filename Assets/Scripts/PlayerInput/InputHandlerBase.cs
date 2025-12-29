@@ -10,6 +10,9 @@ namespace PlayerInput
         public bool MoveLeft { get; protected set; }
         public bool MoveRight { get; protected set; }
         public bool MoveBackwards { get; protected set; }
+        public bool Sprint { get; protected set; }
+        public bool Jump { get; protected set; }
+        
         public bool AnyMove => MoveForward || MoveLeft || MoveRight || MoveBackwards;
         
         public void Tick()

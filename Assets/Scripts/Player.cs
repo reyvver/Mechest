@@ -30,16 +30,10 @@ public class Player : MonoBehaviour
         _behaviour?.Update();
         _cameraMovement?.Update();
     }
-
+    
     private void OnDestroy()
     {
         _behaviour?.Stop();
-    }
-
-    public void AddPosition(Vector3 step)
-    {
-        var resultPosition = transform.position + step;
-        transform.position = resultPosition;
     }
 }
 

@@ -24,8 +24,11 @@ namespace PlayerMovement
             set => _playerTransform.localPosition = value;
         }
         
+        public Vector3 GlobalPosition => _playerTransform.position;
+        
         public Vector3 Forward => _playerTransform.forward;
         public Vector3 Right => _playerTransform.right;
+        public Vector3 Up => _playerTransform.up;
 
         public Vector3 Rotation
         {

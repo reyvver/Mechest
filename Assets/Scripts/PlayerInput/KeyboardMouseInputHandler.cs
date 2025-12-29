@@ -10,6 +10,8 @@ namespace PlayerInput
             MoveRight = Input.GetKey(KeyCode.D);
             MoveLeft = Input.GetKey(KeyCode.A);
             MoveBackwards = Input.GetKey(KeyCode.S);
+            Sprint = Input.GetKey(KeyCode.LeftShift);
+            Jump = Input.GetKey(KeyCode.Space);
         }
 
         protected override void HandleCameraRotation()

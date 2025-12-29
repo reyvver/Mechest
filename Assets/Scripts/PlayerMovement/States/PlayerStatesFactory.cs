@@ -1,6 +1,7 @@
 using FSM.Runtime.Core;
 using FSM.Runtime.Data;
 using PlayerInput;
+using PlayerMovement.States.Playtime.Movable;
 using VContainer;
 
 namespace PlayerMovement.States
@@ -26,8 +27,14 @@ namespace PlayerMovement.States
                 case Data.PlayerIdleStateData playerIdleState:
                     return new Playtime.PlayerIdleState(_inputHandler, _playerMovementShared, playerIdleState);
                 
+                case Data.PlayerSprintStateData playerSprintStateData:
+                    return new PlayerSprintState(_inputHandler, _playerMovementShared, playerSprintStateData);    
+                
                 case Data.PlayerMoveStateData playerMoveStateData:
-                    return new Playtime.PlayerMoveState(_inputHandler, _playerMovementShared, playerMoveStateData);
+                    return new PlayerMoveState(_inputHandler, _playerMovementShared, playerMoveStateData);   
+                
+                case Data.PlayerJumpStateData playerJumpStateData:
+                    return new PlayerJumpState(_inputHandler, _playerMovementShared, playerJumpStateData);
             }
 
             return new Playtime.PlayerIdleState(_inputHandler, _playerMovementShared, null);

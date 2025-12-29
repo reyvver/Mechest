@@ -1,5 +1,6 @@
 using FSM.Runtime.Data;
 using PlayerInput;
+using UnityEngine;
 
 namespace PlayerMovement.States.Playtime
 {
@@ -15,6 +16,9 @@ namespace PlayerMovement.States.Playtime
         }
 
         public override void OnUpdate()
-        { }
+        {
+            base.OnUpdate();
+            Debug.Log($"Current player state {GetType().Name}");
+        }
     }
 }

@@ -1,5 +1,5 @@
+using FSM.Runtime.Core;
 using PlayerInput;
-using UnityEngine;
 
 namespace PlayerMovement.States.Playtime
 {
@@ -12,10 +12,12 @@ namespace PlayerMovement.States.Playtime
             
         }
 
-        public override void OnUpdate()
+        public override void OnEnter(FSMStateBase previous)
         {
-            base.OnUpdate();
-            Debug.LogError("IDLE");
+            base.OnEnter(previous);
+            Movement.CurrentSpeed = 0;
         }
+
+        public override bool CanEnter() => !InputHandler.AnyMove;
     }
 }
