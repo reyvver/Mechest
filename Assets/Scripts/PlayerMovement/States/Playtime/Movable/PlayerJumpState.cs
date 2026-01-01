@@ -12,8 +12,8 @@ namespace PlayerMovement.States.Playtime.Movable
         private bool _landed, _heightReached;
         private float _targetOy;
         
-        public PlayerJumpState(InputHandlerBase inputHandler, PlayerMovementShared movementShared, 
-            PlayerJumpStateData data) : base(inputHandler, movementShared, data)
+        public PlayerJumpState(InputHandlerBase inputHandler, PlayerTransformAccess transformAccess, 
+            PlayerJumpStateData data) : base(inputHandler, transformAccess, data)
         {
             
         }
@@ -23,7 +23,7 @@ namespace PlayerMovement.States.Playtime.Movable
             base.OnEnter(previous);
             _landed = false;
             _heightReached = false;
-            _targetOy = Movement.Position.y + Data.Height;
+            _targetOy = Transform.Position.y + Data.Height;
         }
 
         public override void OnUpdate()
@@ -41,16 +41,16 @@ namespace PlayerMovement.States.Playtime.Movable
             
             if (!_heightReached)
             {
-                step += Movement.Up * (Data.UpSpeed * deltaTime);
-                _heightReached = Movement.Position.y.ApproximatelyEqual(_targetOy);
+                step += Transform.Up * (Data.UpSpeed * deltaTime);
+                _heightReached = Transform.Position.y.ApproximatelyEqual(_targetOy);
             }
             else
             {
-                step += -Movement.Up * (GlobalParameters.GravityModifier * deltaTime);
-                _landed = Physics.Linecast(Movement.GlobalPosition, Movement.GlobalPosition - Movement.Up * Data.CheckDistance, ~0);
+                step += -Transform.Up * (GlobalParameters.GravityModifier * deltaTime);
+                _landed = Physics.Linecast(Transform.GlobalPosition, Transform.GlobalPosition - Transform.Up * Data.CheckDistance, ~0);
             }
             
-            Movement.Position += step;
+            Transform.Position += step;
         }
  
         public override bool CanEnter()

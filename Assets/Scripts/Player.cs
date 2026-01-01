@@ -20,7 +20,7 @@ public class Player : MonoBehaviour
 
     private void Start()
     {
-        var movementShared = new PlayerMovementShared(transform);
+        var movementShared = new PlayerTransformAccess(transform);
         _cameraMovement = new CameraMovement(_objectResolver.Resolve<InputHandlerBase>(), _cameraSettings, _camera, movementShared);
         _behaviour = FSMBehaviour.Create(_states, new PlayerStatesFactory(movementShared, _objectResolver));
     }

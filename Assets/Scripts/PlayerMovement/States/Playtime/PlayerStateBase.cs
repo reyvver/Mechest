@@ -7,11 +7,11 @@ namespace PlayerMovement.States.Playtime
     public class PlayerStateBase<T> : FSMState<T> where T : FSMStateData
     {
         protected readonly InputHandlerBase InputHandler;
-        protected readonly PlayerMovementShared Movement;
+        protected readonly PlayerTransformAccess Transform;
     
-        protected PlayerStateBase(InputHandlerBase inputHandler, PlayerMovementShared movementShared, T data) : base(data)
+        protected PlayerStateBase(InputHandlerBase inputHandler, PlayerTransformAccess transformAccess, T data) : base(data)
         {
-            Movement = movementShared;
+            Transform = transformAccess;
             InputHandler = inputHandler;
         }
 

@@ -7,7 +7,7 @@ namespace PlayerMovement.States.Playtime.Movable
     public class PlayerMovableState<T> : PlayerStateBase<T> where T : FSMStateData
     {
         protected PlayerMovableState(InputHandlerBase inputHandler,
-            PlayerMovementShared movementShared, T data) : base(inputHandler, movementShared, data)
+            PlayerTransformAccess transformAccess, T data) : base(inputHandler, transformAccess, data)
         {
         }
 
@@ -17,18 +17,18 @@ namespace PlayerMovement.States.Playtime.Movable
             var deltaTime = Time.deltaTime;
             
             if (InputHandler.MoveForward)
-                step += Movement.Forward * (Movement.CurrentSpeed * deltaTime);   
+                step += Transform.Forward * (Transform.CurrentSpeed * deltaTime);   
             
             if (InputHandler.MoveBackwards)
-                step -= Movement.Forward * (Movement.CurrentSpeed * deltaTime);   
+                step -= Transform.Forward * (Transform.CurrentSpeed * deltaTime);   
             
             if (InputHandler.MoveRight)
-                step += Movement.Right * (Movement.CurrentSpeed * deltaTime);   
+                step += Transform.Right * (Transform.CurrentSpeed * deltaTime);   
             
             if (InputHandler.MoveLeft)
-                step -= Movement.Right * (Movement.CurrentSpeed * deltaTime);   
+                step -= Transform.Right * (Transform.CurrentSpeed * deltaTime);   
             
-            Movement.Position += step; 
+            Transform.Position += step; 
         }
     }
 }

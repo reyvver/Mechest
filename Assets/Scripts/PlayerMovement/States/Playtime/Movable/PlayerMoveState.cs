@@ -6,8 +6,8 @@ namespace PlayerMovement.States.Playtime.Movable
 {
     public class PlayerMoveState : PlayerMovableState<PlayerMoveStateData>
     {
-        public PlayerMoveState(InputHandlerBase inputHandler, PlayerMovementShared playerMovementShared,
-            PlayerMoveStateData data) : base(inputHandler, playerMovementShared, data)
+        public PlayerMoveState(InputHandlerBase inputHandler, PlayerTransformAccess playerTransformAccess,
+            PlayerMoveStateData data) : base(inputHandler, playerTransformAccess, data)
         {
         }
 
@@ -20,9 +20,9 @@ namespace PlayerMovement.States.Playtime.Movable
 
         void ChangeSpeed()
         {
-            var newSpeed = Movement.CurrentSpeed + Data.Acceleration;
+            var newSpeed = Transform.CurrentSpeed + Data.Acceleration;
             newSpeed = Math.Clamp(newSpeed, 0, Data.MaxSpeed);
-            Movement.CurrentSpeed = newSpeed;
+            Transform.CurrentSpeed = newSpeed;
         }
         
         bool AnyKeyPressedAndHold() => InputHandler.AnyMove;

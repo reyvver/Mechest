@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c36143625f6f4f098bbac0e433b6bf96, type: 3}
-  m_Name: PlayerJumpStateData
+  m_Name: Jump
   m_EditorClassIdentifier: 
   _height: 2
-  _flyTime: 0.5
-  _upSpeed: 1
+  _checkDist: 0.1
+  _upSpeed: 1.5
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31,25 +31,25 @@ MonoBehaviour:
   - <Data>k__BackingField: {fileID: 8499209854202336469}
     <NodeData>k__BackingField:
       <Id>k__BackingField: 3
-      <Position>k__BackingField: {x: 177, y: 0}
+      <Position>k__BackingField: {x: 161, y: 0}
       <Connections>k__BackingField: 0400000001000000
     <IsEntry>k__BackingField: 1
   - <Data>k__BackingField: {fileID: 8738045988900057864}
     <NodeData>k__BackingField:
       <Id>k__BackingField: 4
-      <Position>k__BackingField: {x: 157, y: 250}
+      <Position>k__BackingField: {x: 161, y: 161}
       <Connections>k__BackingField: 020000000300000001000000
     <IsEntry>k__BackingField: 0
   - <Data>k__BackingField: {fileID: 7977450479988524729}
     <NodeData>k__BackingField:
       <Id>k__BackingField: 2
-      <Position>k__BackingField: {x: 153, y: 568}
+      <Position>k__BackingField: {x: 161, y: 365}
       <Connections>k__BackingField: 0400000001000000
     <IsEntry>k__BackingField: 0
   - <Data>k__BackingField: {fileID: -5207070174688209628}
     <NodeData>k__BackingField:
       <Id>k__BackingField: 1
-      <Position>k__BackingField: {x: 777, y: 472}
+      <Position>k__BackingField: {x: 565, y: 161}
       <Connections>k__BackingField: 0400000003000000
     <IsEntry>k__BackingField: 0
 --- !u!114 &7977450479988524729
@@ -62,7 +62,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c36ecdb1e90d46da9f7385d83a124d37, type: 3}
-  m_Name: PlayerSprintStateData
+  m_Name: Sprint
   m_EditorClassIdentifier: 
   _maxSpeed: 5
   _acceleration: 0.1
@@ -76,7 +76,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 476bd311abbe4d33aa5d9a5f036c75d9, type: 3}
-  m_Name: PlayerIdleStateData
+  m_Name: Idle
   m_EditorClassIdentifier: 
 --- !u!114 &8738045988900057864
 MonoBehaviour:
@@ -88,7 +88,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6a2a8f8ec0464541adb3424e627faf27, type: 3}
-  m_Name: PlayerMoveStateData
+  m_Name: Walk
   m_EditorClassIdentifier: 
   _maxSpeed: 1
   _acceleration: 0.1

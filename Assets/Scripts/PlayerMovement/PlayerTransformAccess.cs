@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace PlayerMovement
 {
-    public class PlayerMovementShared
+    public class PlayerTransformAccess
     {
         private readonly Transform _playerTransform;
         
@@ -36,7 +36,7 @@ namespace PlayerMovement
             set => _playerTransform.eulerAngles = value;
         }   
         
-        public PlayerMovementShared(Transform playerTransform)
+        public PlayerTransformAccess(Transform playerTransform)
         {
             _playerTransform = playerTransform;
         }

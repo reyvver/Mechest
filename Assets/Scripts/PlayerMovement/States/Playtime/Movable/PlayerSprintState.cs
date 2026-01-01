@@ -6,8 +6,8 @@ namespace PlayerMovement.States.Playtime.Movable
     public class PlayerSprintState : PlayerMoveState
     {
         public PlayerSprintState(InputHandlerBase inputHandler,
-            PlayerMovementShared playerMovementShared,
-            PlayerMoveStateData data) : base(inputHandler, playerMovementShared, data)
+            PlayerTransformAccess playerTransformAccess,
+            PlayerMoveStateData data) : base(inputHandler, playerTransformAccess, data)
         {
         }
 
