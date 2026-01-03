@@ -26,12 +26,18 @@ namespace PlayerMovement.States.Playtime.Movable
             _targetOy = Transform.Position.y + Data.Height;
         }
 
-        public override void OnUpdate()
+        public override void OnFixedUpdate()
         {
-            base.OnUpdate();
+            base.OnFixedUpdate();
             if (_landed) return;
             ChangePosition();
             DoJump();
+        }
+
+        public override void OnUpdate()
+        {
+            base.OnUpdate();
+         
         }
 
         void DoJump()

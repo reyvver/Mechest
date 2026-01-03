@@ -1,3 +1,4 @@
+using System;
 using FSM.Runtime.Core;
 using FSM.Runtime.Data;
 using PlayerInput;
@@ -30,7 +31,17 @@ public class Player : MonoBehaviour
         _behaviour?.Update();
         _cameraMovement?.Update();
     }
-    
+
+    private void FixedUpdate()
+    {
+        _behaviour?.FixedUpdate();
+    }
+
+    private void LateUpdate()
+    {
+        _behaviour.LateUpdate();
+    }
+
     private void OnDestroy()
     {
         _behaviour?.Stop();

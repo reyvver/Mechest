@@ -8,6 +8,7 @@ namespace FSM.Runtime.Core
     {
         private readonly Dictionary<FSMStateBase, List<FSMStateBase>> _statesTree;
         private FSMStateBase _currentState;
+        private bool _stateChangedThisFrame;
 
         private FSMBehaviour(FSMStateBase entryPointState, 
             Dictionary<FSMStateBase, List<FSMStateBase>> allStatesTree)
@@ -20,8 +21,21 @@ namespace FSM.Runtime.Core
         public void Update()
         {
             _currentState.OnUpdate();
+            _stateChangedThisFrame = false;
             if (!_currentState.CanExit()) return;
             TryEnterNextState();
+        }
+
+        public void FixedUpdate()
+        {
+            if (_stateChangedThisFrame) return;
+            _currentState.OnFixedUpdate();
+        }
+
+        public void LateUpdate()
+        {
+            if (_stateChangedThisFrame) return;
+            _currentState.OnLaterUpdate();
         }
 
         void TryEnterNextState()
@@ -33,6 +47,7 @@ namespace FSM.Runtime.Core
                     _currentState.OnExit(nextState);
                     nextState.OnEnter(_currentState);
                     _currentState = nextState;
+                    _stateChangedThisFrame = true;
                     break;
                 }
             }
