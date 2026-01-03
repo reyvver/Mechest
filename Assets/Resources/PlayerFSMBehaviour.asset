@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c36143625f6f4f098bbac0e433b6bf96, type: 3}
   m_Name: Jump
   m_EditorClassIdentifier: 
-  _height: 2
+  _height: 4
   _checkDist: 0.1
-  _upSpeed: 1.5
+  _upSpeed: 15
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43,13 +43,13 @@ MonoBehaviour:
   - <Data>k__BackingField: {fileID: 7977450479988524729}
     <NodeData>k__BackingField:
       <Id>k__BackingField: 2
-      <Position>k__BackingField: {x: 161, y: 365}
+      <Position>k__BackingField: {x: 161, y: 402}
       <Connections>k__BackingField: 0400000001000000
     <IsEntry>k__BackingField: 0
   - <Data>k__BackingField: {fileID: -5207070174688209628}
     <NodeData>k__BackingField:
       <Id>k__BackingField: 1
-      <Position>k__BackingField: {x: 565, y: 161}
+      <Position>k__BackingField: {x: 724, y: 268}
       <Connections>k__BackingField: 0400000003000000
     <IsEntry>k__BackingField: 0
 --- !u!114 &7977450479988524729
@@ -64,8 +64,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c36ecdb1e90d46da9f7385d83a124d37, type: 3}
   m_Name: Sprint
   m_EditorClassIdentifier: 
-  _maxSpeed: 5
-  _acceleration: 0.1
+  _maxSpeed: 10
+  _acceleration: 0.4
 --- !u!114 &8499209854202336469
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -90,5 +90,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a2a8f8ec0464541adb3424e627faf27, type: 3}
   m_Name: Walk
   m_EditorClassIdentifier: 
-  _maxSpeed: 1
+  _maxSpeed: 3
   _acceleration: 0.1

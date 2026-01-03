@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 498bfef551314baaa59c9c12d1610e0e, type: 3}
   m_Name: PlayerCameraSettings
   m_EditorClassIdentifier: 
-  <Sensitivity>k__BackingField: 5
+  <Sensitivity>k__BackingField: 10
   <MinPitch>k__BackingField: -80
   <MaxPitch>k__BackingField: 10
