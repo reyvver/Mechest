@@ -10,7 +10,7 @@ using VContainer;
 
 public class Player : MonoBehaviour
 {
-    [SerializeField] private Transform _camera;
+    [SerializeField] private Transform _camera, _bottomPoint;
     [SerializeField] private PlayerCameraSettings _cameraSettings;
     [SerializeField] private FSMDataObject _states;
     
@@ -21,7 +21,7 @@ public class Player : MonoBehaviour
 
     private void Start()
     {
-        var movementShared = new PlayerTransformAccess(transform);
+        var movementShared = new PlayerTransformAccess(transform, _bottomPoint);
         _cameraMovement = new CameraMovement(_objectResolver.Resolve<InputHandlerBase>(), _cameraSettings, _camera, movementShared);
         _behaviour = FSMBehaviour.Create(_states, new PlayerStatesFactory(movementShared, _objectResolver));
     }

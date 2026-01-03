@@ -5,7 +5,7 @@ namespace PlayerMovement
 {
     public class PlayerTransformAccess
     {
-        private readonly Transform _playerTransform;
+        private readonly Transform _playerTransform, _bottomPoint;
         
         private float _currentSpeed;
         public float CurrentSpeed
@@ -23,12 +23,17 @@ namespace PlayerMovement
             get => _playerTransform.localPosition;
             set => _playerTransform.localPosition = value;
         }
-        
-        public Vector3 GlobalPosition => _playerTransform.position;
+
+        public Vector3 GlobalPosition
+        {
+            get => _playerTransform.position;
+            set => _playerTransform.position = value;
+        }
         
         public Vector3 Forward => _playerTransform.forward;
         public Vector3 Right => _playerTransform.right;
         public Vector3 Up => _playerTransform.up;
+        public Vector3 BottomPoint => _bottomPoint.position;
 
         public Vector3 Rotation
         {
@@ -36,9 +41,10 @@ namespace PlayerMovement
             set => _playerTransform.eulerAngles = value;
         }   
         
-        public PlayerTransformAccess(Transform playerTransform)
+        public PlayerTransformAccess(Transform playerTransform, Transform bottomPoint)
         {
             _playerTransform = playerTransform;
+            _bottomPoint = bottomPoint;
         }
     }
 }

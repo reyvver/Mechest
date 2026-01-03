@@ -18,7 +18,7 @@ namespace PlayerMovement.States.Playtime
         public override void OnUpdate()
         {
             base.OnUpdate();
-            //Debug.Log($"Current player state {GetType().Name}");
+            Debug.Log($"Current player state {GetType().Name}");
         }
 
         public override void OnFixedUpdate()

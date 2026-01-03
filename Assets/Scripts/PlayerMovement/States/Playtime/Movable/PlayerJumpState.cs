@@ -1,3 +1,4 @@
+using System;
 using DefaultNamespace;
 using DefaultNamespace.Utils;
 using FSM.Runtime.Core;
@@ -10,7 +11,7 @@ namespace PlayerMovement.States.Playtime.Movable
     public class PlayerJumpState : PlayerMovableState<PlayerJumpStateData>
     {
         private bool _landed, _heightReached;
-        private float _targetOy;
+        private float _targetOy, _jumpSpeed;
         
         public PlayerJumpState(InputHandlerBase inputHandler, PlayerTransformAccess transformAccess, 
             PlayerJumpStateData data) : base(inputHandler, transformAccess, data)
@@ -22,41 +23,55 @@ namespace PlayerMovement.States.Playtime.Movable
         {
             base.OnEnter(previous);
             _landed = false;
+            _jumpSpeed = 0;
             _heightReached = false;
             _targetOy = Transform.Position.y + Data.Height;
-        }
-
-        public override void OnFixedUpdate()
-        {
-            base.OnFixedUpdate();
-            if (_landed) return;
-            ChangePosition();
-            DoJump();
         }
 
         public override void OnUpdate()
         {
             base.OnUpdate();
-         
+            if (_landed) return;
+            ChangePosition();
+            ChangeJumpSpeed();
+            DoJump();
+        }
+        
+        void ChangeJumpSpeed()
+        {
+            if (_heightReached)
+            {
+                _jumpSpeed = GlobalParameters.GravityModifier;
+                return;     
+            }
+            
+            var newSpeed = _jumpSpeed + Data.Acceleration;
+            _jumpSpeed = Math.Clamp(newSpeed, 0, Data.UpSpeed);
         }
 
         void DoJump()
         {
-            var deltaTime = Time.deltaTime;
-            Vector3 step = Vector3.zero;
-            
+            var movementSign = _heightReached ? -1f : 1; 
+            var step = Transform.Up * (_jumpSpeed * movementSign *  Time.deltaTime);
+            Transform.Position += step;
+
             if (!_heightReached)
             {
-                step += Transform.Up * (Data.UpSpeed * deltaTime);
-                _heightReached = Transform.Position.y.ApproximatelyEqual(_targetOy);
+                _heightReached = Transform.Position.y.ApproximatelyEqualOrMore(_targetOy);
             }
             else
             {
-                step += -Transform.Up * (GlobalParameters.GravityModifier * deltaTime);
-                _landed = Physics.Linecast(Transform.GlobalPosition, Transform.GlobalPosition - Transform.Up * Data.CheckDistance, ~0);
+                _landed = Physics.Linecast(Transform.BottomPoint,
+                    Transform.BottomPoint - Transform.Up * Data.CheckDistance, 
+                    out var hit,
+                    ~0);
+                
+                if (_landed) // snap to hit point
+                {
+                    var diff = hit.point - Transform.BottomPoint;
+                    Transform.GlobalPosition += diff;
+                }
             }
-            
-            Transform.Position += step;
         }
  
         public override bool CanEnter()

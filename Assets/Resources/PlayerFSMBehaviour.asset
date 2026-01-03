@@ -15,6 +15,7 @@ MonoBehaviour:
   _height: 4
   _checkDist: 0.1
   _upSpeed: 15
+  _upAccel: 0.4
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
